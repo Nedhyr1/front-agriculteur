@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <h2>Ajouter un agriculteur</h2>
+
+  <form (ngSubmit)="save()" #f="ngForm">
+
+    <input class="form-control mb-2"
+           [(ngModel)]="agriculteur.nom"
+           name="nom"
+           placeholder="Nom"
+           required>
+
+    <input class="form-control mb-2"
+           [(ngModel)]="agriculteur.email"
+           name="email"
+           placeholder="Email"
+           required>
+
+    <input class="form-control mb-2"
+           [(ngModel)]="agriculteur.telephone"
+           name="telephone"
+           placeholder="Téléphone">
+
+    <input class="form-control mb-3"
+           [(ngModel)]="agriculteur.role"
+           name="role"
+           placeholder="Rôle">
+
+    <h5>Exploitations</h5>
+
+    <div *ngFor="let exp of agriculteur.exploitations; let i = index"
+         class="d-flex gap-2 mb-2">
+      <input class="form-control"
+             [(ngModel)]="exp.nom"
+             name="expNom{{i}}"
+             placeholder="Nom exploitation">
+    </div>
+
+    <button type="button"
+            class="btn btn-secondary mb-3"
+            (click)="addExploitation()">
+      + Ajouter exploitation
+    </button>
+
+    <br>
+
+    <button type="submit"
+            class="btn btn-primary">
+      Enregistrer
+    </button>
+
+    <div *ngIf="error" class="alert alert-danger mt-3">
+      {{ error }}
+    </div>
+
+  </form>
+</div>
